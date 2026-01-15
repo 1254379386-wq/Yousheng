@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司信息卡片</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+        
+        .card-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 900px;
+            width: 100%;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: linear-gradient(90deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .card-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .card-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            gap: 10px;
+        }
+        
+        .lang-btn {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .lang-btn:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+        
+        .lang-btn.active {
+            background-color: #3498db;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-body {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            display: flex;
+            align-items: center;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .info-label i {
+            margin-right: 10px;
+            width: 20px;
+            color: #3498db;
+        }
+        
+        .info-content {
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.5;
+            padding-left: 30px;
+        }
+        
+        .language-content {
+            display: none;
+        }
+        
+        .language-content.active {
+            display: block;
+        }
+        
+        .card-footer {
+            background-color: #f8f9fa;
+            padding: 20px 30px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .contact-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .contact-icons i {
+            font-size: 1.4rem;
+            color: #4a6491;
+            transition: color 0.3s;
+        }
+        
+        .contact-icons i:hover {
+            color: #3498db;
+        }
+        
+        @media (max-width: 768px) {
+            .card-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .language-selector {
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card-header, .card-body, .card-footer {
+                padding: 20px;
+            }
+            
+            .card-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .card-footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="card-header">
+            <h1>公司信息卡片</h1>
+            <p>Business Information Card</p>
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="zh">中文</button>
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="tr">Türkçe</button>
+                <button class="lang-btn" data-lang="ru">Русский</button>
+            </div>
+        </div>
+        
+        <div class="card-body">
+            <!-- 中文内容 -->
+            <div class="language-content active" data-lang="zh">
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-building"></i> 公司名称：</div>
+                    <div class="info-content">示例科技有限公司</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-road"></i> 街道地址：</div>
+                    <div class="info-content">创新大道123号</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-hotel"></i> 大厦名称：</div>
+                    <div class="info-content">科技大厦</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-box"></i> 邮政编码：</div>
+                    <div class="info-content">P.O. Box 12345</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-globe"></i> 国家：</div>
+                    <div class="info-content">中国</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-city"></i> 城市：</div>
+                    <div class="info-content">上海</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-mail-bulk"></i> 邮政编码：</div>
+                    <div class="info-content">200000</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-envelope"></i> 电子邮箱：</div>
+                    <div class="info-content">info@example.com</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-phone"></i> 电话：</div>
+                    <div class="info-content">+86 21 1234 5678</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-fax"></i> 传真：</div>
+                    <div class="info-content">+86 21 1234 5679</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-file-invoice"></i> 增值税/税号：</div>
+                    <div class="info-content">VAT123456789</div>
+                </div>
+            </div>
+            
+            <!-- 英文内容 -->
+            <div class="language-content" data-lang="en">
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-building"></i> Company name:</div>
+                    <div class="info-content">Example Technology Co., Ltd.</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-road"></i> Street:</div>
+                    <div class="info-content">123 Innovation Avenue</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-hotel"></i> Building name:</div>
+                    <div class="info-content">Technology Tower</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-box"></i> P.O Box:</div>
+                    <div class="info-content">P.O. Box 12345</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-globe"></i> Country:</div>
+                    <div class="info-content">China</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-city"></i> City:</div>
+                    <div class="info-content">Shanghai</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-mail-bulk"></i> Postal Code:</div>
+                    <div class="info-content">200000</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-envelope"></i> E-Mail id:</div>
+                    <div class="info-content">info@example.com</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-phone"></i> Telephone:</div>
+                    <div class="info-content">+86 21 1234 5678</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-fax"></i> Fax:</div>
+                    <div class="info-content">+86 21 1234 5679</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-file-invoice"></i> VAT/TAX id:</div>
+                    <div class="info-content">VAT123456789</div>
+                </div>
+            </div>
+            
+            <!-- 土耳其文内容 -->
+            <div class="language-content" data-lang="tr">
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-building"></i> Şirket Adı:</div>
+                    <div class="info-content">Örnek Teknoloji Ltd. Şti.</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-road"></i> Sokak:</div>
+                    <div class="info-content">123 Yenilik Caddesi</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-hotel"></i> Bina Adı:</div>
+                    <div class="info-content">Teknoloji Kulesi</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-box"></i> Posta Kutusu:</div>
+                    <div class="info-content">P.O. Box 12345</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-globe"></i> Ülke:</div>
+                    <div class="info-content">Çin</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-city"></i> Şehir:</div>
+                    <div class="info-content">Şanghay</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-mail-bulk"></i> Posta Kodu:</div>
+                    <div class="info-content">200000</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-envelope"></i> E-Posta Adresi:</div>
+                    <div class="info-content">info@example.com</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-phone"></i> Telefon:</div>
+                    <div class="info-content">+86 21 1234 5678</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-fax"></i> Faks:</div>
+                    <div class="info-content">+86 21 1234 5679</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-file-invoice"></i> KDV/Vergi Numarası:</div>
+                    <div class="info-content">VAT123456789</div>
+                </div>
+            </div>
+            
+            <!-- 俄文内容 -->
+            <div class="language-content" data-lang="ru">
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-building"></i> Название компании:</div>
+                    <div class="info-content">ООО "Пример Технологии"</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-road"></i> Улица:</div>
+                    <div class="info-content">ул. Инновационная, 123</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-hotel"></i> Название здания:</div>
+                    <div class="info-content">Технологическая башня</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-box"></i> Абонентский ящик (P.O. Box):</div>
+                    <div class="info-content">P.O. Box 12345</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-globe"></i> Страна:</div>
+                    <div class="info-content">Китай</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-city"></i> Город:</div>
+                    <div class="info-content">Шанхай</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-mail-bulk"></i> Почтовый индекс:</div>
+                    <div class="info-content">200000</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-envelope"></i> Адрес электронной почты (E-Mail):</div>
+                    <div class="info-content">info@example.com</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-phone"></i> Телефон:</div>
+                    <div class="info-content">+86 21 1234 5678</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-fax"></i> Факс:</div>
+                    <div class="info-content">+86 21 1234 5679</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label"><i class="fas fa-file-invoice"></i> Идентификационный номер НДС/налога (VAT/TAX ID):</div>
+                    <div class="info-content">VAT123456789</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-footer">
+            <div class="logo">EXCO</div>
+            <div class="contact-icons">
+                <i class="fas fa-envelope" title="发送邮件"></i>
+                <i class="fas fa-phone-alt" title="拨打电话"></i>
+                <i class="fas fa-map-marker-alt" title="查看位置"></i>
+                <i class="fas fa-share-alt" title="分享"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 语言切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const langContents = document.querySelectorAll('.language-content');
+            
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const selectedLang = this.getAttribute('data-lang');
+                    
+                    // 更新按钮状态
+                    langButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 更新内容显示
+                    langContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.getAttribute('data-lang') === selectedLang) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // 添加一些交互效果
+            const infoItems = document.querySelectorAll('.info-item');
+            infoItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                    this.style.transition = 'transform 0.2s ease';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
